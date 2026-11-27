@@ -19,27 +19,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <script>
-    // Definido antecipadamente para evitar ReferenceError caso imagens disparem onerror antes do fim do body
-    window.coverExtensions = ["png", "jpg", "jpeg", "webp", "PNG", "JPG"];
-
-    window.tryNextExtension = function (img) {
-      if (!img) return;
-      const base = img.dataset.base || "";
-      const nextStep = parseInt(img.dataset.step || "0", 10) + 1;
-      if (!base || /^(https?:\/\/|data:)/i.test(base) || /\.(png|jpe?g|webp|gif)$/i.test(base)) {
-        img.remove();
-        return;
-      }
-      if (nextStep < window.coverExtensions.length) {
-        img.dataset.step = String(nextStep);
-        img.src = `./${base}.${window.coverExtensions[nextStep]}`;
-      } else {
-        img.remove();
-      }
-    };
-  </script>
-
   <style>
     :root {
       --barbie-pink: #ff1e8a;
@@ -386,29 +365,30 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       margin-top: 1.35rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
     }
 
     .hero-mini-pill {
-      background: rgba(59, 13, 38, 0.34);
-      border: 1.5px solid rgba(255, 229, 143, 0.75);
-      color: var(--white);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.85rem;
-      padding: 0.35rem 0.9rem;
+      background: rgba(59, 13, 38, 0.28);
+      border: 1px solid rgba(255, 229, 143, 0.65);
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
       backdrop-filter: blur(4px);
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
 
+    /* Moldura Clássica de Diferenciais */
     .perks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
       margin-top: -3.2rem;
       position: relative;
       z-index: 5;
@@ -427,22 +407,22 @@
       transform: translateY(-4px);
     }
 
-    .perk-window.featured {
-      border-color: var(--barbie-pink);
-      box-shadow: 0 14px 32px rgba(181, 9, 91, 0.18);
-    }
-
     .perk-window-bar {
-      background: linear-gradient(90deg, #b5095b 0%, #ff1e8a 100%);
-      color: var(--white);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.45rem 0.9rem;
+      background: linear-gradient(90deg, #ff7ec3, #e6197b);
+      padding: 0.48rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      color: var(--white);
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
       border-bottom: 1.5px solid var(--gold-bright);
+    }
+
+    .perk-window.featured .perk-window-bar {
+      background: linear-gradient(90deg, #b88a1e, #e6197b);
     }
 
     .window-dots {
@@ -458,94 +438,96 @@
     }
 
     .perk-body {
-      padding: 1.15rem 1.15rem 1.3rem;
+      padding: 1.25rem 1.2rem 1.4rem;
     }
 
     .perk-body h3 {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.06rem;
+      font-size: 1.12rem;
       color: var(--barbie-deep);
       margin-bottom: 0.4rem;
     }
 
     .perk-body p {
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.92rem;
       color: var(--text-soft);
-      line-height: 1.45;
+      font-weight: 600;
     }
 
+    /* Títulos de Seção com Ornamento Clássico */
     .section-header {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 2rem;
+      margin-bottom: 2.2rem;
     }
 
     .section-kicker {
       display: inline-block;
-      background: var(--barbie-pastel);
-      color: var(--barbie-deep);
-      border: 1.5px solid var(--gold-royal);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.82rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.25rem 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--barbie-deep);
+      background: linear-gradient(180deg, #fffdf7 0%, #ffe8f3 100%);
+      border: 1.5px solid var(--gold-royal);
+      padding: 0.3rem 1.05rem;
       border-radius: 999px;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.6rem;
     }
 
     .section-header h2 {
       font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
       color: var(--barbie-deep);
       line-height: 1.2;
       margin-bottom: 0.45rem;
     }
 
     .section-ornament {
-      font-size: 1.05rem;
-      letter-spacing: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      color: var(--gold-dark);
+      font-size: 0.9rem;
       margin-bottom: 0.45rem;
     }
 
-    .section-header p {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text-soft);
+    .section-ornament::before,
+    .section-ornament::after {
+      content: "";
+      width: 56px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-royal), transparent);
     }
 
-    /* Vitrine Clássica (4 Filmes em Destaque: #01, #04, #05 e #17) */
+    .section-header p {
+      color: var(--text-soft);
+      font-weight: 600;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Vitrine Clássica */
     .nostalgia-section {
       padding: 4.2rem 0 2rem;
     }
 
     .dvd-showcase {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1.25rem;
-    }
-
-    @media (max-width: 900px) {
-      .dvd-showcase {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 480px) {
-      .dvd-showcase {
-        gap: 0.85rem;
-      }
     }
 
     .dvd-card {
       background: var(--white);
       border-radius: 22px;
-      padding: 0.78rem;
+      padding: 0.75rem;
       border: 2px solid var(--gold-royal);
       box-shadow: 0 10px 24px rgba(59, 13, 38, 0.1);
       text-align: center;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .dvd-card:hover {
@@ -565,7 +547,7 @@
       position: relative;
       overflow: hidden;
       color: var(--white);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.8rem;
       border: 2px solid rgba(255, 229, 143, 0.85);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 6px 14px rgba(59, 13, 38, 0.16);
     }
@@ -573,7 +555,7 @@
     .dvd-poster.p1 { background: linear-gradient(145deg, #ff75b5 0%, #b5095b 100%); }
     .dvd-poster.p2 { background: linear-gradient(145deg, #b5179e 0%, #6a0572 100%); }
     .dvd-poster.p3 { background: linear-gradient(145deg, #e5be52 0%, #c90e68 100%); }
-    .dvd-poster.p4 { background: linear-gradient(145deg, #ff4da6 0%, #8f0647 100%); }
+    .dvd-poster.p4 { background: linear-gradient(145deg, #00b4d8 0%, #0077b6 100%); }
 
     .dvd-cover-img {
       position: absolute;
@@ -582,8 +564,12 @@
       height: 100%;
       object-fit: cover;
       z-index: 2;
-      color: transparent;
-      transition: transform 0.35s ease;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+
+    .dvd-cover-img.is-loaded {
+      opacity: 1;
     }
 
     .dvd-card:hover .dvd-cover-img {
@@ -605,16 +591,16 @@
 
     .dvd-year-badge {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 5;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
       background: linear-gradient(180deg, #fffdf7 0%, #ffe8f3 100%);
       color: var(--barbie-deep);
       border: 1px solid var(--gold-royal);
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.16rem 0.55rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
@@ -622,7 +608,7 @@
     .dvd-fallback-art {
       position: relative;
       z-index: 1;
-      padding: 0.85rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -630,14 +616,14 @@
     }
 
     .dvd-icon {
-      font-size: 2.35rem;
-      margin-bottom: 0.35rem;
+      font-size: 2.6rem;
+      margin-bottom: 0.4rem;
       filter: drop-shadow(0 3px 6px rgba(0,0,0,0.22));
     }
 
     .dvd-mini-logo {
       font-family: 'Pacifico', cursive;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       opacity: 0.96;
       line-height: 1.1;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
@@ -645,20 +631,20 @@
 
     .dvd-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
+      font-size: 1.02rem;
       color: var(--text-plum);
-      margin-bottom: 0.3rem;
-      line-height: 1.22;
+      margin-bottom: 0.28rem;
+      line-height: 1.25;
     }
 
     .dvd-tag {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--barbie-deep);
       background: var(--barbie-pastel);
       border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 0.2rem 0.65rem;
+      padding: 0.2rem 0.7rem;
       border-radius: 999px;
     }
 
@@ -843,7 +829,12 @@
       height: 100%;
       object-fit: cover;
       z-index: 2;
-      color: transparent;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .movie-thumb-img.is-loaded {
+      opacity: 1;
     }
 
     .movie-thumb-fallback {
@@ -929,6 +920,7 @@
 
     /* ============================================================
        PASSE VIP AUTÊNTICO (ESTÉTICA FILMES CLÁSSICOS 2001-2009)
+       Laço, Tiara, Fada, Castelo, Fita/Borda Clássica, Selo & Crachá
     ============================================================ */
     .pricing-section {
       padding: 2.8rem 0 3.5rem;
@@ -942,6 +934,7 @@
       padding-top: 22px;
     }
 
+    /* Ornamento superior: Laço Clássico com Tiara & Castelo */
     .pass-top-ornament {
       position: relative;
       z-index: 4;
@@ -966,6 +959,7 @@
       max-width: 100%;
     }
 
+    /* Corpo principal do Passe VIP estilo crachá/ingresso clássico */
     .vip-pass-card {
       position: relative;
       background: linear-gradient(180deg, #fffdf9 0%, #fff4fa 45%, #fffdf8 100%);
@@ -977,6 +971,7 @@
       overflow: hidden;
     }
 
+    /* Borda dupla clássica interna com cantos dourados */
     .vip-pass-card::before {
       content: "";
       position: absolute;
@@ -987,6 +982,7 @@
       z-index: 2;
     }
 
+    /* Fita / Cabeçalho do Crachá Clássico */
     .vip-pass-header {
       position: relative;
       background:
@@ -1052,6 +1048,7 @@
       margin-top: 0.3rem;
     }
 
+    /* Linha picotada de ingresso / crachá */
     .pass-perforation {
       position: relative;
       display: flex;
@@ -1183,6 +1180,7 @@
       border-bottom: none;
     }
 
+    /* Selo de Autenticidade do Passe VIP */
     .authenticity-seal-row {
       display: flex;
       align-items: center;
@@ -1300,7 +1298,7 @@
       font-size: 0.9rem;
     }
 
-    /* Suporte & Rodapé Oficial */
+    /* Suporte & Rodapé Oficial (Sem "Portal Nostalgia") */
     .support-strip {
       text-align: center;
       margin-bottom: 2.5rem;
@@ -1583,20 +1581,20 @@
       </div>
     </div>
 
-    <!-- Vitrine Clássica (4 Filmes em Destaque: #01, #04, #05 e #17) -->
+    <!-- Vitrine Clássica (2001-2009) -->
     <section class="nostalgia-section">
       <div class="section-header">
         <span class="section-kicker">👑 Coleção Oficial • Sessão da Barbie</span>
         <h2>Os Clássicos que Marcaram Época</h2>
         <div class="section-ornament">🎀 👑 🧚‍♀️ 🏰</div>
-        <p>Toque em qualquer capa para ampliar e relembrar os títulos favoritos da nossa infância</p>
+        <p>De 2001 até hoje: todas as aventuras mágicas reunidas em um único lugar</p>
       </div>
 
       <div class="dvd-showcase">
-        <article class="dvd-card" onclick="openCoverModal(1)">
+        <div class="dvd-card" onclick="openCoverModal(1)">
           <div class="dvd-poster p1">
             <span class="dvd-year-badge">2001 • #01</span>
-            <img class="dvd-cover-img" src="./01.png" alt="Barbie em O Quebra-Nozes (2001)" data-base="01" onerror="tryNextExtension(this)">
+            <img class="dvd-cover-img" alt="Barbie em O Quebra-Nozes" data-movie-num="1">
             <div class="dvd-gloss-sheen"></div>
             <div class="dvd-fallback-art">
               <div class="dvd-icon">🩰👑</div>
@@ -1605,12 +1603,12 @@
           </div>
           <div class="dvd-title">O Quebra-Nozes</div>
           <span class="dvd-tag">Era dos Clássicos</span>
-        </article>
+        </div>
 
-        <article class="dvd-card" onclick="openCoverModal(4)">
+        <div class="dvd-card" onclick="openCoverModal(4)">
           <div class="dvd-poster p2">
             <span class="dvd-year-badge">2004 • #04</span>
-            <img class="dvd-cover-img" src="./04.png" alt="Barbie em A Princesa e a Plebeia (2004)" data-base="04" onerror="tryNextExtension(this)">
+            <img class="dvd-cover-img" alt="Barbie em A Princesa e a Plebeia" data-movie-num="4">
             <div class="dvd-gloss-sheen"></div>
             <div class="dvd-fallback-art">
               <div class="dvd-icon">👗🎶</div>
@@ -1619,12 +1617,12 @@
           </div>
           <div class="dvd-title">A Princesa e a Plebeia</div>
           <span class="dvd-tag">Era dos Clássicos</span>
-        </article>
+        </div>
 
-        <article class="dvd-card" onclick="openCoverModal(5)">
+        <div class="dvd-card" onclick="openCoverModal(5)">
           <div class="dvd-poster p3">
             <span class="dvd-year-badge">2005 • #05</span>
-            <img class="dvd-cover-img" src="./05.png" alt="Barbie Fairytopia (2005)" data-base="05" onerror="tryNextExtension(this)">
+            <img class="dvd-cover-img" alt="Barbie Fairytopia" data-movie-num="5">
             <div class="dvd-gloss-sheen"></div>
             <div class="dvd-fallback-art">
               <div class="dvd-icon">🧚‍♀️🌈</div>
@@ -1633,26 +1631,27 @@
           </div>
           <div class="dvd-title">Fairytopia</div>
           <span class="dvd-tag">Era dos Clássicos</span>
-        </article>
+        </div>
 
-        <article class="dvd-card" onclick="openCoverModal(17)">
+        <div class="dvd-card" onclick="openCoverModal(17)">
           <div class="dvd-poster p4">
             <span class="dvd-year-badge">2010 • #17</span>
-            <img class="dvd-cover-img" src="./17.png" alt="Barbie em Vida de Sereia (2010)" data-base="17" onerror="tryNextExtension(this)">
+            <img class="dvd-cover-img" alt="Barbie em Vida de Sereia" data-movie-num="17">
             <div class="dvd-gloss-sheen"></div>
             <div class="dvd-fallback-art">
-              <div class="dvd-icon">🧜‍♀️🌊</div>
+              <div class="dvd-icon">🧜‍♀️🏄‍♀️</div>
               <div class="dvd-mini-logo">Barbie</div>
             </div>
           </div>
           <div class="dvd-title">Vida de Sereia</div>
           <span class="dvd-tag">Era Moderna</span>
-        </article>
+        </div>
       </div>
     </section>
 
     <!-- ============================================================
          PASSE VIP AUTÊNTICO — ESTÉTICA FILMES CLÁSSICOS (2001-2009)
+         Laço, Tiara, Fada, Castelo, Fita/Borda Clássica, Selo & Crachá
     ============================================================ -->
     <section class="pricing-section" id="acesso">
       <div class="section-header">
@@ -1771,9 +1770,7 @@
             <span class="topic-chip">💬 Chat da Dreamhouse</span>
             <span class="topic-chip">👑 Era dos Clássicos (2001–2009)</span>
             <span class="topic-chip">🎀 Era Moderna (2010–2015)</span>
-            <span class="topic-chip">⭐ Era Contemporânea / Dreamhouse (2016–Atual)</span>
-            <span class="topic-chip">🎬 Era Pop &amp; Musical</span>
-            <span class="topic-chip">📥 Acervo &amp; Dicas Offline</span>
+            <span class="topic-chip">⭐ Era Contemporânea (2016–Atual)</span>
           </div>
         </div>
       </div>
@@ -1872,65 +1869,313 @@
 
   <script>
     /* =====================================================================
-       CATÁLOGO DOS 40 FILMES — SESSÃO DA BARBIE (CAPAS NA RAIZ DO PROJETO)
+       CONFIGURAÇÃO DAS CAPAS NO GITHUB (DETECÇÃO AUTOMÁTICA + LINK DIRETO)
+       1. Se este site estiver no mesmo repositório GitHub das capas (ou se a
+          pasta "capas/" estiver junto com o HTML), deixe baseUrl: "" que ele
+          encontra automaticamente a pasta, a numeração (01 ou 1) e a extensão!
+       2. Se o site estiver no Netlify e as capas estiverem em um repositório
+          do GitHub, basta colar o link da pasta do GitHub em baseUrl, por ex.:
+          baseUrl: "https://github.com/SEU-USUARIO/SEU-REPO/tree/main/capas"
+    ===================================================================== */
+    const GITHUB_CAPAS_CONFIG = {
+      baseUrl: "",
+      extensions: ["png", "jpg", "jpeg", "webp", "PNG", "JPG", "JPEG", "WEBP"]
+    };
+
+    /* =====================================================================
+       CATÁLOGO DOS 40 FILMES — SESSÃO DA BARBIE
     ===================================================================== */
     const movies = [
       // Era dos Clássicos (2001 - 2009)
-      { num: 1, title: "Barbie em O Quebra-Nozes (2001)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "01" },
-      { num: 2, title: "Barbie como Rapunzel (2002)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "02" },
-      { num: 3, title: "Barbie em O Lago dos Cisnes (2003)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "03" },
-      { num: 4, title: "Barbie em A Princesa e a Plebeia (2004)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "04" },
-      { num: 5, title: "Barbie Fairytopia (2005)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "05" },
-      { num: 6, title: "Barbie e a Magia de Aladus (2005)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "06" },
-      { num: 7, title: "Barbie Fairytopia: Mermaidia (2006)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "07" },
-      { num: 8, title: "Barbie em O Diário da Barbie (2006)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "08" },
-      { num: 9, title: "Barbie em As 12 Princesas Dançarinas (2006)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "09" },
-      { num: 10, title: "Barbie Fairytopia: A Magia do Arco-Íris (2007)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "10" },
-      { num: 11, title: "Barbie em A Princesa da Ilha (2007)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "11" },
-      { num: 12, title: "Barbie Butterfly: A Nova Aventura em Fairytopia (2008)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "12" },
-      { num: 13, title: "Barbie em O Castelo de Diamante (2008)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "13" },
-      { num: 14, title: "Barbie em A Canção de Natal (2008)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "14" },
-      { num: 15, title: "Barbie em A Pequena Polegar (2009)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "15" },
-      { num: 16, title: "Barbie e as Três Mosqueteiras (2009)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "16" },
+      { num: 1, title: "Barbie em O Quebra-Nozes (2001)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/01" },
+      { num: 2, title: "Barbie como Rapunzel (2002)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/02" },
+      { num: 3, title: "Barbie em O Lago dos Cisnes (2003)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/03" },
+      { num: 4, title: "Barbie em A Princesa e a Plebeia (2004)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/04" },
+      { num: 5, title: "Barbie Fairytopia (2005)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/05" },
+      { num: 6, title: "Barbie e a Magia de Aladus (2005)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/06" },
+      { num: 7, title: "Barbie Fairytopia: Mermaidia (2006)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/07" },
+      { num: 8, title: "Barbie em O Diário da Barbie (2006)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/08" },
+      { num: 9, title: "Barbie em As 12 Princesas Dançarinas (2006)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/09" },
+      { num: 10, title: "Barbie Fairytopia: A Magia do Arco-Íris (2007)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/10" },
+      { num: 11, title: "Barbie em A Princesa da Ilha (2007)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/11" },
+      { num: 12, title: "Barbie Butterfly: A Nova Aventura em Fairytopia (2008)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/12" },
+      { num: 13, title: "Barbie em O Castelo de Diamante (2008)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/13" },
+      { num: 14, title: "Barbie em A Canção de Natal (2008)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/14" },
+      { num: 15, title: "Barbie em A Pequena Polegar (2009)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/15" },
+      { num: 16, title: "Barbie e as Três Mosqueteiras (2009)", era: "classica", eraLabel: "👑 Era dos Clássicos", cover: "capas/16" },
 
       // Era Moderna (2010 - 2015)
-      { num: 17, title: "Barbie em Vida de Sereia (2010)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "17" },
-      { num: 18, title: "Barbie: Moda e Magia (2010)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "18" },
-      { num: 19, title: "Barbie e o Segredo das Fadas (2011)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "19" },
-      { num: 20, title: "Barbie: Escola de Princesas (2011)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "20" },
-      { num: 21, title: "Barbie: Um Natal Perfeito (2011)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "21" },
-      { num: 22, title: "Barbie em Vida de Sereia 2 (2012)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "22" },
-      { num: 23, title: "Barbie: A Princesa e a Pop Star (2012)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "23" },
-      { num: 24, title: "Barbie e as Sapatilhas Mágicas (2013)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "24" },
-      { num: 25, title: "Barbie Butterfly e a Princesa Fada (2013)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "25" },
-      { num: 26, title: "Barbie e suas Irmãs em Uma Aventura de Cavalos (2013)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "26" },
-      { num: 27, title: "Barbie: A Sereia das Pérolas (2014)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "27" },
-      { num: 28, title: "Barbie e o Portal Secreto (2014)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "28" },
-      { num: 29, title: "Barbie Super Princesa (2015)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "29" },
-      { num: 30, title: "Barbie: Rainhas do Rock (2015)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "30" },
-      { num: 31, title: "Barbie e suas Irmãs em Uma Aventura de Cachorrinhos (2015)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "31" },
+      { num: 17, title: "Barbie em Vida de Sereia (2010)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/17" },
+      { num: 18, title: "Barbie: Moda e Magia (2010)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/18" },
+      { num: 19, title: "Barbie e o Segredo das Fadas (2011)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/19" },
+      { num: 20, title: "Barbie: Escola de Princesas (2011)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/20" },
+      { num: 21, title: "Barbie: Um Natal Perfeito (2011)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/21" },
+      { num: 22, title: "Barbie em Vida de Sereia 2 (2012)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/22" },
+      { num: 23, title: "Barbie: A Princesa e a Pop Star (2012)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/23" },
+      { num: 24, title: "Barbie e as Sapatilhas Mágicas (2013)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/24" },
+      { num: 25, title: "Barbie Butterfly e a Princesa Fada (2013)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/25" },
+      { num: 26, title: "Barbie e suas Irmãs em Uma Aventura de Cavalos (2013)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/26" },
+      { num: 27, title: "Barbie: A Sereia das Pérolas (2014)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/27" },
+      { num: 28, title: "Barbie e o Portal Secreto (2014)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/28" },
+      { num: 29, title: "Barbie Super Princesa (2015)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/29" },
+      { num: 30, title: "Barbie: Rainhas do Rock (2015)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/30" },
+      { num: 31, title: "Barbie e suas Irmãs em Uma Aventura de Cachorrinhos (2015)", era: "moderna", eraLabel: "🎀 Era Moderna", cover: "capas/31" },
 
       // Era Contemporânea (2016 - Atual)
-      { num: 32, title: "Barbie e as Agentes Secretas (2016)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "32" },
-      { num: 33, title: "Barbie: Aventura nas Estrelas (2016)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "33" },
-      { num: 34, title: "Barbie e suas Irmãs em Busca dos Cachorrinhos (2016)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "34" },
-      { num: 35, title: "Barbie em A Magia dos Golfinhos (2017)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "35" },
-      { num: 36, title: "Barbie: Aventura da Princesa (2020)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "36" },
-      { num: 37, title: "Barbie & Chelsea: O Aniversário Perdido (2021)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "37" },
-      { num: 38, title: "Barbie: Cidade Grande, Grandes Sonhos (2021)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "38" },
-      { num: 39, title: "Barbie: Poder das Sereias (2022)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "39" },
-      { num: 40, title: "Barbie: Skipper e a Grande Aventura de Babás (2023)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "40" }
+      { num: 32, title: "Barbie e as Agentes Secretas (2016)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "capas/32" },
+      { num: 33, title: "Barbie: Aventura nas Estrelas (2016)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "capas/33" },
+      { num: 34, title: "Barbie e suas Irmãs em Busca dos Cachorrinhos (2016)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "capas/34" },
+      { num: 35, title: "Barbie em A Magia dos Golfinhos (2017)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "capas/35" },
+      { num: 36, title: "Barbie: Aventura da Princesa (2020)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "capas/36" },
+      { num: 37, title: "Barbie & Chelsea: O Aniversário Perdido (2021)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "capas/37" },
+      { num: 38, title: "Barbie: Cidade Grande, Grandes Sonhos (2021)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "capas/38" },
+      { num: 39, title: "Barbie: Poder das Sereias (2022)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "capas/39" },
+      { num: 40, title: "Barbie: Skipper e a Grande Aventura de Babás (2023)", era: "contemporanea", eraLabel: "⭐ Era Contemporânea", cover: "capas/40" }
     ];
 
-    const coverExtensions = window.coverExtensions || ["png", "jpg", "jpeg", "webp", "PNG", "JPG"];
+    /* =====================================================================
+       MOTOR INTELIGENTE DE BUSCA DAS CAPAS NO GITHUB
+       - Converte links do GitHub (tree/main, blob/main) em raw.githubusercontent.com
+       - Consulta a API pública do repositório GitHub (se URL externa) para
+         mapear o nome/extensão exata de cada capa em uma única requisição
+       - Descobre automaticamente pastas locais (capas/, Capas/, imagens/, img/,
+         images/, covers/, assets/capas/ ou raiz) e numeração (01 ou 1)
+    ===================================================================== */
+    const CANDIDATE_FOLDERS = [
+      "capas/",
+      "Capas/",
+      "CAPAS/",
+      "imagens/",
+      "Imagens/",
+      "img/",
+      "images/",
+      "covers/",
+      "assets/capas/",
+      "assets/img/",
+      "assets/images/",
+      "assets/",
+      ""
+    ];
 
-    function getInitialCoverSrc(cover) {
-      if (!cover) return "";
-      if (/^(https?:\/\/|data:)/i.test(cover) || /\.(png|jpe?g|webp|gif)$/i.test(cover)) {
-        return cover;
+    const resolvedCoverCache = new Map();
+    const pendingCoverRequests = new Map();
+
+    function parseGitHubInfo(rawUrl) {
+      const clean = (rawUrl || "").trim();
+      if (!clean) return null;
+
+      // Ex: https://github.com/usuario/repo/tree/main/capas
+      const treeMatch = clean.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:tree|blob)\/([^/]+)(?:\/(.*))?$/i);
+      if (treeMatch) {
+        let folderPath = (treeMatch[4] || "").replace(/\.[a-z0-9]+$/i, "").replace(/\/+$/, "");
+        return {
+          owner: treeMatch[1],
+          repo: treeMatch[2],
+          branch: treeMatch[3],
+          path: folderPath,
+          rawBase: `https://raw.githubusercontent.com/${treeMatch[1]}/${treeMatch[2]}/${treeMatch[3]}/${folderPath ? folderPath + "/" : ""}`
+        };
       }
-      return `./${cover}.${coverExtensions[0]}`;
+
+      // Ex: https://github.com/usuario/repo
+      const repoMatch = clean.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/?$/i);
+      if (repoMatch) {
+        return {
+          owner: repoMatch[1],
+          repo: repoMatch[2].replace(/\.git$/i, ""),
+          branch: "main",
+          path: "capas",
+          rawBase: `https://raw.githubusercontent.com/${repoMatch[1]}/${repoMatch[2].replace(/\.git$/i, "")}/main/capas/`
+        };
+      }
+
+      // Ex: https://raw.githubusercontent.com/usuario/repo/main/capas/
+      const rawMatch = clean.match(/^https?:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)(?:\/(.*))?$/i);
+      if (rawMatch) {
+        let folderPath = (rawMatch[4] || "").replace(/\/+$/, "");
+        return {
+          owner: rawMatch[1],
+          repo: rawMatch[2],
+          branch: rawMatch[3],
+          path: folderPath,
+          rawBase: `https://raw.githubusercontent.com/${rawMatch[1]}/${rawMatch[2]}/${rawMatch[3]}/${folderPath ? folderPath + "/" : ""}`
+        };
+      }
+
+      // Caminho relativo ou outro domínio personalizado
+      let normalized = clean.endsWith("/") ? clean : clean + "/";
+      return { rawBase: normalized };
     }
+
+    function probeImage(url) {
+      return new Promise(resolve => {
+        const tester = new Image();
+        tester.onload = () => resolve(tester.naturalWidth > 0 ? url : null);
+        tester.onerror = () => resolve(null);
+        tester.src = url;
+      });
+    }
+
+    async function indexFromGitHubApi(ghInfo) {
+      if (!ghInfo || !ghInfo.owner || !ghInfo.repo) return false;
+      const pathsToCheck = ghInfo.path ? [ghInfo.path] : ["capas", "Capas", "imagens", "img", ""];
+      const branchesToCheck = [ghInfo.branch, ghInfo.branch === "main" ? "master" : "main"];
+
+      for (const branch of branchesToCheck) {
+        for (const folderPath of pathsToCheck) {
+          try {
+            const apiUrl = `https://api.github.com/repos/${ghInfo.owner}/${ghInfo.repo}/contents/${folderPath}?ref=${encodeURIComponent(branch)}`;
+            const res = await fetch(apiUrl, { headers: { Accept: "application/vnd.github.v3+json" } });
+            if (!res.ok) continue;
+
+            const items = await res.json();
+            if (!Array.isArray(items)) continue;
+
+            let mappedCount = 0;
+            for (const item of items) {
+              if (item.type !== "file" || !item.download_url) continue;
+              const match = item.name.match(/^0*(\d{1,2})\.(png|jpe?g|webp|gif)$/i);
+              if (match) {
+                const num = parseInt(match[1], 10);
+                if (num >= 1 && num <= 40 && !resolvedCoverCache.has(num)) {
+                  resolvedCoverCache.set(num, item.download_url);
+                  mappedCount++;
+                }
+              }
+            }
+
+            if (mappedCount > 0) {
+              return {
+                folder: `https://raw.githubusercontent.com/${ghInfo.owner}/${ghInfo.repo}/${branch}/${folderPath ? folderPath + "/" : ""}`,
+                ext: "png",
+                zeroPadded: true
+              };
+            }
+          } catch (_) {
+            // Segue para detecção direta via Image() caso a API esteja indisponível
+          }
+        }
+      }
+      return false;
+    }
+
+    let setupPromise = null;
+
+    function detectGitHubCoversSetup() {
+      if (setupPromise) return setupPromise;
+
+      setupPromise = (async () => {
+        const ghInfo = parseGitHubInfo(GITHUB_CAPAS_CONFIG.baseUrl);
+        const exts = GITHUB_CAPAS_CONFIG.extensions;
+
+        if (ghInfo && ghInfo.owner) {
+          const apiResult = await indexFromGitHubApi(ghInfo);
+          if (apiResult) return apiResult;
+        }
+
+        const foldersToScan = ghInfo ? [ghInfo.rawBase] : CANDIDATE_FOLDERS;
+        const probes = [];
+
+        for (const folder of foldersToScan) {
+          for (const zeroPadded of [true, false]) {
+            const sampleName = zeroPadded ? "01" : "1";
+            for (const ext of exts.slice(0, 4)) {
+              const testUrl = `${folder}${sampleName}.${ext}`;
+              probes.push(
+                probeImage(testUrl).then(ok => (ok ? { folder, ext, zeroPadded } : null))
+              );
+            }
+          }
+        }
+
+        const results = await Promise.all(probes);
+        const matched = results.find(Boolean);
+        if (matched) {
+          return matched;
+        }
+
+        return {
+          folder: ghInfo ? ghInfo.rawBase : "capas/",
+          ext: exts[0] || "png",
+          zeroPadded: true
+        };
+      })();
+
+      return setupPromise;
+    }
+
+    async function resolveMovieCoverUrl(num) {
+      if (resolvedCoverCache.has(num)) {
+        return resolvedCoverCache.get(num);
+      }
+
+      if (pendingCoverRequests.has(num)) {
+        return pendingCoverRequests.get(num);
+      }
+
+      const task = (async () => {
+        const setup = await detectGitHubCoversSetup();
+        if (resolvedCoverCache.has(num)) {
+          return resolvedCoverCache.get(num);
+        }
+
+        const padded = String(num).padStart(2, "0");
+        const unpadded = String(num);
+        const primaryName = setup.zeroPadded ? padded : unpadded;
+        const secondaryName = setup.zeroPadded ? unpadded : padded;
+        const orderedExts = [
+          setup.ext,
+          ...GITHUB_CAPAS_CONFIG.extensions.filter(e => e !== setup.ext)
+        ];
+
+        const candidates = [];
+        for (const ext of orderedExts) {
+          candidates.push(`${setup.folder}${primaryName}.${ext}`);
+        }
+        if (secondaryName !== primaryName) {
+          for (const ext of orderedExts.slice(0, 4)) {
+            candidates.push(`${setup.folder}${secondaryName}.${ext}`);
+          }
+        }
+
+        for (const url of candidates) {
+          const valid = await probeImage(url);
+          if (valid) {
+            resolvedCoverCache.set(num, valid);
+            return valid;
+          }
+        }
+
+        resolvedCoverCache.set(num, "");
+        return "";
+      })();
+
+      pendingCoverRequests.set(num, task);
+      const result = await task;
+      pendingCoverRequests.delete(num);
+      return result;
+    }
+
+    async function applyCoverToImage(num, imgEl) {
+      if (!imgEl) return;
+      const url = await resolveMovieCoverUrl(num);
+      if (!url || !imgEl.isConnected) return;
+
+      imgEl.onload = () => {
+        imgEl.style.display = "block";
+        imgEl.classList.add("is-loaded");
+      };
+      imgEl.onerror = () => {
+        imgEl.style.display = "none";
+      };
+      imgEl.src = url;
+    }
+
+    // Carrega as 4 capas em destaque na Vitrine Clássica
+    document.querySelectorAll(".dvd-cover-img[data-movie-num]").forEach(img => {
+      const num = parseInt(img.dataset.movieNum, 10);
+      if (num) applyCoverToImage(num, img);
+    });
 
     const grid = document.getElementById("movies-grid");
     const countBadge = document.getElementById("movie-count-badge");
@@ -1959,11 +2204,11 @@
 
       grid.innerHTML = filtered.map(m => {
         const numStr = String(m.num).padStart(2, "0");
-        const initialSrc = getInitialCoverSrc(m.cover);
+        const cachedUrl = resolvedCoverCache.get(m.num) || "";
         return `
           <div class="movie-pill-item" onclick="openCoverModal(${m.num})">
             <div class="movie-thumb-box era-${m.era}">
-              ${initialSrc ? `<img class="movie-thumb-img" src="${initialSrc}" alt="${m.title}" data-base="${m.cover}" onerror="tryNextExtension(this)">` : ""}
+              <img class="movie-thumb-img ${cachedUrl ? "is-loaded" : ""}" data-movie-num="${m.num}" ${cachedUrl ? `src="${cachedUrl}"` : ""} alt="${m.title}" loading="lazy">
               <div class="movie-thumb-fallback">
                 <span class="movie-thumb-num">#${numStr}</span>
                 <span class="movie-thumb-mini">Barbie</span>
@@ -1976,9 +2221,16 @@
           </div>
         `;
       }).join("");
+
+      grid.querySelectorAll(".movie-thumb-img[data-movie-num]").forEach(img => {
+        const num = parseInt(img.dataset.movieNum, 10);
+        if (num && !resolvedCoverCache.has(num)) {
+          applyCoverToImage(num, img);
+        }
+      });
     }
 
-    function openCoverModal(num) {
+    async function openCoverModal(num) {
       const movie = movies.find(m => m.num === num);
       if (!movie) return;
       const modal = document.getElementById("cover-modal");
@@ -1986,14 +2238,15 @@
       document.getElementById("modal-title").textContent = `#${String(movie.num).padStart(2, "0")} • ${movie.title}`;
       document.getElementById("modal-era").textContent = `${movie.eraLabel} • Dublado em Português (pt-BR)`;
 
-      const cardImg = document.querySelector(`.movie-thumb-img[data-base="${movie.cover}"]`);
-      if (cardImg && cardImg.style.display !== "none" && cardImg.complete && cardImg.naturalWidth > 0) {
-        modalImg.src = cardImg.currentSrc || cardImg.src;
-        modalImg.style.display = "block";
-      } else {
-        modalImg.style.display = "none";
-      }
+      modalImg.style.display = "none";
+      modalImg.alt = movie.title;
       modal.classList.add("open");
+
+      const url = await resolveMovieCoverUrl(num);
+      if (url && modal.classList.contains("open")) {
+        modalImg.src = url;
+        modalImg.style.display = "block";
+      }
     }
 
     function closeCoverModal(e) {
