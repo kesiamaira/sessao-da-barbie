@@ -514,168 +514,38 @@
       color: var(--text-soft);
     }
 
-    /* Vitrine Clássica (2001-2009) — Carrossel Horizontal Contínuo */
+    /* Vitrine Clássica (4 Filmes em Destaque: #01, #04, #05 e #17) */
     .nostalgia-section {
       padding: 4.2rem 0 2rem;
     }
 
-    .marquee-shell {
-      position: relative;
-      background: linear-gradient(180deg, #fff8fc 0%, #ffeef7 100%);
-      border: 2.5px solid var(--gold-royal);
-      border-radius: 26px;
-      padding: 1.35rem 0 1.45rem;
-      box-shadow: 0 14px 32px rgba(59, 13, 38, 0.1);
-      overflow: hidden;
+    .dvd-showcase {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
     }
 
-    .marquee-shell::before,
-    .marquee-shell::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 44px;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .marquee-shell::before {
-      left: 0;
-      background: linear-gradient(90deg, rgba(255, 248, 252, 0.96) 0%, rgba(255, 248, 252, 0) 100%);
-    }
-
-    .marquee-shell::after {
-      right: 0;
-      background: linear-gradient(270deg, rgba(255, 248, 252, 0.96) 0%, rgba(255, 248, 252, 0) 100%);
-    }
-
-    .marquee-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      padding: 0 1.25rem 1rem;
-      position: relative;
-      z-index: 5;
-    }
-
-    .marquee-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--white);
-      border: 1.5px solid var(--gold-royal);
-      color: var(--barbie-deep);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.82rem;
-      padding: 0.28rem 0.85rem;
-      border-radius: 999px;
-    }
-
-    .marquee-nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .marquee-ctrl-btn {
-      background: var(--white);
-      color: var(--barbie-deep);
-      border: 1.5px solid var(--gold-royal);
-      border-radius: 999px;
-      padding: 0.34rem 0.8rem;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 2px 0 rgba(212, 175, 55, 0.45);
-      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
-    }
-
-    .marquee-ctrl-btn:hover {
-      transform: translateY(-1px);
-      background: var(--barbie-pastel);
-    }
-
-    .marquee-ctrl-btn.active {
-      background: linear-gradient(180deg, #ff6eb4 0%, #e6197b 100%);
-      color: var(--white);
-      border-color: var(--gold-bright);
-    }
-
-    .marquee-viewport {
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: thin;
-      scrollbar-color: var(--gold-royal) #ffe4f2;
-      padding: 0.35rem 1.25rem 0.65rem;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .marquee-viewport::-webkit-scrollbar {
-      height: 8px;
-    }
-
-    .marquee-viewport::-webkit-scrollbar-track {
-      background: #ffe8f3;
-      border-radius: 999px;
-    }
-
-    .marquee-viewport::-webkit-scrollbar-thumb {
-      background: linear-gradient(90deg, var(--gold-royal), var(--barbie-pink));
-      border-radius: 999px;
-    }
-
-    .marquee-track {
-      display: flex;
-      align-items: stretch;
-      gap: 1.05rem;
-      width: max-content;
-      animation: classicMarqueeScroll 46s linear infinite;
-    }
-
-    .marquee-shell:hover .marquee-track,
-    .marquee-shell.is-paused .marquee-track,
-    .marquee-viewport:active .marquee-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes classicMarqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track {
-        animation: none;
+    @media (max-width: 900px) {
+      .dvd-showcase {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    .dvd-showcase {
-      display: flex;
-      align-items: stretch;
-      gap: 1.05rem;
+    @media (max-width: 480px) {
+      .dvd-showcase {
+        gap: 0.85rem;
+      }
     }
 
     .dvd-card {
-      flex: 0 0 182px;
       background: var(--white);
       border-radius: 22px;
-      padding: 0.72rem;
+      padding: 0.78rem;
       border: 2px solid var(--gold-royal);
       box-shadow: 0 10px 24px rgba(59, 13, 38, 0.1);
       text-align: center;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       cursor: pointer;
-    }
-
-    @media (max-width: 480px) {
-      .dvd-card {
-        flex: 0 0 156px;
-        padding: 0.62rem;
-      }
     }
 
     .dvd-card:hover {
@@ -695,7 +565,7 @@
       position: relative;
       overflow: hidden;
       color: var(--white);
-      margin-bottom: 0.72rem;
+      margin-bottom: 0.75rem;
       border: 2px solid rgba(255, 229, 143, 0.85);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 6px 14px rgba(59, 13, 38, 0.16);
     }
@@ -742,9 +612,9 @@
       color: var(--barbie-deep);
       border: 1px solid var(--gold-royal);
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 0.16rem 0.52rem;
+      padding: 0.16rem 0.55rem;
       border-radius: 999px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
@@ -760,14 +630,14 @@
     }
 
     .dvd-icon {
-      font-size: 2.25rem;
+      font-size: 2.35rem;
       margin-bottom: 0.35rem;
       filter: drop-shadow(0 3px 6px rgba(0,0,0,0.22));
     }
 
     .dvd-mini-logo {
       font-family: 'Pacifico', cursive;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       opacity: 0.96;
       line-height: 1.1;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
@@ -775,20 +645,20 @@
 
     .dvd-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--text-plum);
-      margin-bottom: 0.28rem;
+      margin-bottom: 0.3rem;
       line-height: 1.22;
     }
 
     .dvd-tag {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--barbie-deep);
       background: var(--barbie-pastel);
       border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 0.18rem 0.6rem;
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
     }
 
@@ -1059,7 +929,6 @@
 
     /* ============================================================
        PASSE VIP AUTÊNTICO (ESTÉTICA FILMES CLÁSSICOS 2001-2009)
-       Laço, Tiara, Fada, Castelo, Fita/Borda Clássica, Selo & Crachá
     ============================================================ */
     .pricing-section {
       padding: 2.8rem 0 3.5rem;
@@ -1073,7 +942,6 @@
       padding-top: 22px;
     }
 
-    /* Ornamento superior: Laço Clássico com Tiara & Castelo */
     .pass-top-ornament {
       position: relative;
       z-index: 4;
@@ -1098,7 +966,6 @@
       max-width: 100%;
     }
 
-    /* Corpo principal do Passe VIP estilo crachá/ingresso clássico */
     .vip-pass-card {
       position: relative;
       background: linear-gradient(180deg, #fffdf9 0%, #fff4fa 45%, #fffdf8 100%);
@@ -1110,7 +977,6 @@
       overflow: hidden;
     }
 
-    /* Borda dupla clássica interna com cantos dourados */
     .vip-pass-card::before {
       content: "";
       position: absolute;
@@ -1121,7 +987,6 @@
       z-index: 2;
     }
 
-    /* Fita / Cabeçalho do Crachá Clássico */
     .vip-pass-header {
       position: relative;
       background:
@@ -1187,7 +1052,6 @@
       margin-top: 0.3rem;
     }
 
-    /* Linha picotada de ingresso / crachá */
     .pass-perforation {
       position: relative;
       display: flex;
@@ -1319,7 +1183,6 @@
       border-bottom: none;
     }
 
-    /* Selo de Autenticidade do Passe VIP */
     .authenticity-seal-row {
       display: flex;
       align-items: center;
@@ -1437,7 +1300,7 @@
       font-size: 0.9rem;
     }
 
-    /* Suporte & Rodapé Oficial (Sem "Portal Nostalgia") */
+    /* Suporte & Rodapé Oficial */
     .support-strip {
       text-align: center;
       margin-bottom: 2.5rem;
@@ -1720,28 +1583,71 @@
       </div>
     </div>
 
-    <!-- Vitrine Clássica (2001-2009) — Todos os 16 Clássicos Lado a Lado -->
+    <!-- Vitrine Clássica (4 Filmes em Destaque: #01, #04, #05 e #17) -->
     <section class="nostalgia-section">
       <div class="section-header">
         <span class="section-kicker">👑 Coleção Oficial • Sessão da Barbie</span>
         <h2>Os Clássicos que Marcaram Época</h2>
         <div class="section-ornament">🎀 👑 🧚‍♀️ 🏰</div>
-        <p>Todos os 16 clássicos de 2001 a 2009 passando lado a lado — passe o mouse, toque ou deslize para ver qualquer título</p>
+        <p>Toque em qualquer capa para ampliar e relembrar os títulos favoritos da nossa infância</p>
       </div>
 
-      <div class="marquee-shell" id="classics-marquee-shell">
-        <div class="marquee-toolbar">
-          <span class="marquee-status-pill">👑 16 Clássicos (2001–2009) • Toque na capa para ampliar</span>
-          <div class="marquee-nav-controls">
-            <button type="button" class="marquee-ctrl-btn" id="marquee-prev-btn" aria-label="Rolar clássicos para a esquerda">◀</button>
-            <button type="button" class="marquee-ctrl-btn" id="marquee-toggle-btn" aria-pressed="false">⏸ Pausar</button>
-            <button type="button" class="marquee-ctrl-btn" id="marquee-next-btn" aria-label="Rolar clássicos para a direita">▶</button>
+      <div class="dvd-showcase">
+        <article class="dvd-card" onclick="openCoverModal(1)">
+          <div class="dvd-poster p1">
+            <span class="dvd-year-badge">2001 • #01</span>
+            <img class="dvd-cover-img" src="./01.png" alt="Barbie em O Quebra-Nozes (2001)" data-base="01" onerror="tryNextExtension(this)">
+            <div class="dvd-gloss-sheen"></div>
+            <div class="dvd-fallback-art">
+              <div class="dvd-icon">🩰👑</div>
+              <div class="dvd-mini-logo">Barbie</div>
+            </div>
           </div>
-        </div>
+          <div class="dvd-title">O Quebra-Nozes</div>
+          <span class="dvd-tag">Era dos Clássicos</span>
+        </article>
 
-        <div class="marquee-viewport" id="classics-marquee-viewport">
-          <div class="marquee-track" id="classics-marquee-track"></div>
-        </div>
+        <article class="dvd-card" onclick="openCoverModal(4)">
+          <div class="dvd-poster p2">
+            <span class="dvd-year-badge">2004 • #04</span>
+            <img class="dvd-cover-img" src="./04.png" alt="Barbie em A Princesa e a Plebeia (2004)" data-base="04" onerror="tryNextExtension(this)">
+            <div class="dvd-gloss-sheen"></div>
+            <div class="dvd-fallback-art">
+              <div class="dvd-icon">👗🎶</div>
+              <div class="dvd-mini-logo">Barbie</div>
+            </div>
+          </div>
+          <div class="dvd-title">A Princesa e a Plebeia</div>
+          <span class="dvd-tag">Era dos Clássicos</span>
+        </article>
+
+        <article class="dvd-card" onclick="openCoverModal(5)">
+          <div class="dvd-poster p3">
+            <span class="dvd-year-badge">2005 • #05</span>
+            <img class="dvd-cover-img" src="./05.png" alt="Barbie Fairytopia (2005)" data-base="05" onerror="tryNextExtension(this)">
+            <div class="dvd-gloss-sheen"></div>
+            <div class="dvd-fallback-art">
+              <div class="dvd-icon">🧚‍♀️🌈</div>
+              <div class="dvd-mini-logo">Barbie</div>
+            </div>
+          </div>
+          <div class="dvd-title">Fairytopia</div>
+          <span class="dvd-tag">Era dos Clássicos</span>
+        </article>
+
+        <article class="dvd-card" onclick="openCoverModal(17)">
+          <div class="dvd-poster p4">
+            <span class="dvd-year-badge">2010 • #17</span>
+            <img class="dvd-cover-img" src="./17.png" alt="Barbie em Vida de Sereia (2010)" data-base="17" onerror="tryNextExtension(this)">
+            <div class="dvd-gloss-sheen"></div>
+            <div class="dvd-fallback-art">
+              <div class="dvd-icon">🧜‍♀️🌊</div>
+              <div class="dvd-mini-logo">Barbie</div>
+            </div>
+          </div>
+          <div class="dvd-title">Vida de Sereia</div>
+          <span class="dvd-tag">Era Moderna</span>
+        </article>
       </div>
     </section>
 
@@ -2071,90 +1977,6 @@
         `;
       }).join("");
     }
-
-    /* =====================================================================
-       VITRINE HORIZONTAL CONTÍNUA COM TODOS OS 16 FILMES CLÁSSICOS
-    ===================================================================== */
-    function renderClassicsMarquee() {
-      const track = document.getElementById("classics-marquee-track");
-      if (!track) return;
-
-      const classicMovies = movies.filter(m => m.era === "classica");
-      const posterPalette = ["p1", "p2", "p3", "p4"];
-      const motifIcons = ["🩰👑", "🌸🏰", "🦢✨", "👗🎶", "🧚‍♀️🌈", "🧞‍♂️✨", "🧜‍♀️🌊", "📓💖", "💃👑", "🌈🧚‍♀️", "🏝️🐾", "🦋🌸", "💎🏰", "🎄🎶", "🌷✨", "⚔️👑"];
-
-      function buildCardHtml(m, idx, isClone) {
-        const numStr = String(m.num).padStart(2, "0");
-        const yearMatch = m.title.match(/\((\d{4})\)/);
-        const yearStr = yearMatch ? yearMatch[1] : "Clássico";
-        const shortTitle = m.title
-          .replace(/^Barbie\s+(em\s+|como\s+|e\s+)?/i, "")
-          .replace(/\s*\(\d{4}\)$/, "");
-        const paletteClass = posterPalette[idx % posterPalette.length];
-        const iconPair = motifIcons[idx % motifIcons.length];
-        const initialSrc = getInitialCoverSrc(m.cover);
-
-        return `
-          <article class="dvd-card" onclick="openCoverModal(${m.num})" ${isClone ? 'aria-hidden="true"' : ""}>
-            <div class="dvd-poster ${paletteClass}">
-              <span class="dvd-year-badge">${yearStr} • #${numStr}</span>
-              ${initialSrc ? `<img class="dvd-cover-img" src="${initialSrc}" alt="${isClone ? "" : m.title}" data-base="${m.cover}" onerror="tryNextExtension(this)">` : ""}
-              <div class="dvd-gloss-sheen"></div>
-              <div class="dvd-fallback-art">
-                <div class="dvd-icon">${iconPair}</div>
-                <div class="dvd-mini-logo">Barbie</div>
-              </div>
-            </div>
-            <div class="dvd-title">${shortTitle}</div>
-            <span class="dvd-tag">Era dos Clássicos</span>
-          </article>
-        `;
-      }
-
-      const primarySet = classicMovies.map((m, i) => buildCardHtml(m, i, false)).join("");
-      const cloneSet = classicMovies.map((m, i) => buildCardHtml(m, i, true)).join("");
-      track.innerHTML = `<div class="dvd-showcase">${primarySet}</div><div class="dvd-showcase" aria-hidden="true">${cloneSet}</div>`;
-    }
-
-    renderClassicsMarquee();
-
-    (function initMarqueeControls() {
-      const shell = document.getElementById("classics-marquee-shell");
-      const viewport = document.getElementById("classics-marquee-viewport");
-      const toggleBtn = document.getElementById("marquee-toggle-btn");
-      const prevBtn = document.getElementById("marquee-prev-btn");
-      const nextBtn = document.getElementById("marquee-next-btn");
-      if (!shell || !viewport || !toggleBtn || !prevBtn || !nextBtn) return;
-
-      let manualPause = false;
-
-      function syncPauseState() {
-        shell.classList.toggle("is-paused", manualPause);
-        toggleBtn.setAttribute("aria-pressed", String(manualPause));
-        toggleBtn.textContent = manualPause ? "▶ Retomar" : "⏸ Pausar";
-        toggleBtn.classList.toggle("active", manualPause);
-      }
-
-      toggleBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        manualPause = !manualPause;
-        syncPauseState();
-      });
-
-      prevBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        manualPause = true;
-        syncPauseState();
-        viewport.scrollBy({ left: -260, behavior: "smooth" });
-      });
-
-      nextBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        manualPause = true;
-        syncPauseState();
-        viewport.scrollBy({ left: 260, behavior: "smooth" });
-      });
-    })();
 
     function openCoverModal(num) {
       const movie = movies.find(m => m.num === num);
